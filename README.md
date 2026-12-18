@@ -63,9 +63,16 @@ Model C in the paper keeps the tumour well inside the liver, so the cut-off doma
 | 3 | Robin, 37 C | 10.32 | 34.28 | -70% | 18 | 12 |
 | 4 | Robin, insulated | 10.32 | 34.29 | -70% | 18 | 12 |
 
-The damage volume here is about a third of the paper's, and the first roll-off comes much earlier (9 s and 12 s against about 40 s and 105 s). Two features of the paper's story do appear: Robin conditions give a longer first heating period than grounded ones, and the thermal condition barely matters when the tumour is far from the boundary. The size gap most likely comes from the probe length, which I assumed to be 11 mm because the paper's Model C value was not in the text I used.
+The damage volume here is about a third of the paper's, and the first roll-off comes much earlier (9 s and 12 s against about 40 s and 105 s). Two features of the paper's story do appear: Robin conditions give a longer first heating period than grounded ones, and the thermal condition barely matters when the tumour is far from the boundary. One suspect is the probe length, which I assumed to be 11 mm because the paper's Model C value was not in the text I used (see the sensitivity check below).
 
-A sensitivity run with a 21 mm active probe (the paper's Model B length) is in progress.
+Sensitivity check with a 21 mm active probe (the paper's Model B length):
+
+| Case | Damage volume (cm3) | Paper (cm3) | First roll-off (s) | Pulses |
+|---|---|---|---|---|
+| 1 | 22.69 | 33.56 | 19 | 19 |
+| 3 | 22.65 | 34.28 | 27 | 18 |
+
+A longer probe moves the result in the right direction: the damage volume more than doubles (10.3 to 22.7 cm3) and the first roll-off comes later (9 s to 19 s for ground, 12 s to 27 s for Robin). It is still about a third below the paper's volume and well short of its 40 s and 105 s roll-off times, so probe length explains part of the gap, not all of it. The tumour shape, the exact probe position and the starting voltage are other unstated details that could matter; none was tuned.
 
 ![Model C impedance](images/p1_modelC_impedance.png)
 
