@@ -1,0 +1,10 @@
+{
+ "case": 2,
+ "cells": 3700,
+ "starting_impedance": 77.67387358341209,
+ "pulses": 19,
+ "first_rolloff_s": 9.413838643407098,
+ "final_voltage": 35.0,
+ "damage_volume_cm3": 10.306728504613702,
+ "seconds_simulated": 600.0
+}

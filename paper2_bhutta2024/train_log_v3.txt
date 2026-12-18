@@ -1,0 +1,12 @@
+epoch 1 train_rmse_C 16.113 seconds 205
+epoch 2 train_rmse_C 1.815 seconds 203
+epoch 3 train_rmse_C 3.228 seconds 206
+epoch 4 train_rmse_C 1.658 seconds 204
+epoch 5 train_rmse_C 1.301 seconds 203
+epoch 6 train_rmse_C 1.135 seconds 203
+epoch 7 train_rmse_C 1.487 seconds 202
+epoch 8 train_rmse_C 1.225 seconds 202
+epoch 9 train_rmse_C 0.857 seconds 202
+epoch 10 train_rmse_C 0.649 seconds 203
+medium_heat_sigma0.4 RMSE (C) 0.54 seconds 8.8
+high_heat_sigma0.7 RMSE (C) 0.96 seconds 9.1

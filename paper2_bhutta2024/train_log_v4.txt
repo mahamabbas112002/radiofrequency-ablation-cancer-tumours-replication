@@ -1,0 +1,12 @@
+epoch 1 train_rmse_C 8.653 seconds 257
+epoch 2 train_rmse_C 1.229 seconds 241
+epoch 3 train_rmse_C 1.062 seconds 258
+epoch 4 train_rmse_C 1.276 seconds 251
+epoch 5 train_rmse_C 0.654 seconds 238
+epoch 6 train_rmse_C 0.760 seconds 259
+epoch 7 train_rmse_C 0.612 seconds 275
+epoch 8 train_rmse_C 0.495 seconds 2087
+epoch 9 train_rmse_C 0.409 seconds 381
+epoch 10 train_rmse_C 0.359 seconds 2509
+medium_k_and_w RMSE (C) 0.8 seconds 17.8
+mixed_unseen RMSE (C) 1.46 seconds 17.6
