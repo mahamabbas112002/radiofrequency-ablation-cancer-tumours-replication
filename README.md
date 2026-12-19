@@ -214,6 +214,6 @@ python figures_paperstyle.py
 Model weights and generated data files are not included (large); the scripts recreate them.
 
 ## References
-- Ooi EH, Ng EYK, Soon YS, et al. Thermal ablation of liver tumours: effect of boundary conditions on RFA outcomes. Comput Biol Med. 2019;106:12-23.
+- Ooi EH, Lee KW, Yap S, Khattab MA, Liao IY, Ooi ET, Foo JJ, Nair SR, Mohd Ali AF. The effects of electrical and thermal boundary condition on the simulation of radiofrequency ablation of liver cancer for tumours located near to the liver boundary. Comput Biol Med. 2019;106:12-23. doi 10.1016/j.compbiomed.2019.01.003
 - Bhutta MA, Liao IY, Ooi EH. A preliminary study on Fourier neural operator-based surrogate models for radiofrequency ablation for small liver cancer treatment planning. IEEE IECBES 2024, 255-260. doi 10.1109/IECBES61011.2024.10991019
 - Fezovich AJ, Liao IY, Ooi EH. Time-aware neural operator for liver radiofrequency ablation planning. IEEE ISBI 2026. doi 10.1109/ISBI61048.2026.11515419
