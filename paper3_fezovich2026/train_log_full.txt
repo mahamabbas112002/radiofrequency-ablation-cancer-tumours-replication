@@ -1,0 +1,48 @@
+configs train/val/test 30 10 10 grid 41
+parameters 1578209 FSM True
+seconds per batch 2.9612370491027833
+epoch 1 train_mse_C2 0.8322 val_mse_600s 0.1797 lr 1.0e-03 seconds 286
+epoch 2 train_mse_C2 0.1041 val_mse_600s 0.1068 lr 1.0e-03 seconds 284
+epoch 3 train_mse_C2 0.0669 val_mse_600s 0.0523 lr 1.0e-03 seconds 283
+epoch 4 train_mse_C2 0.0457 val_mse_600s 0.0517 lr 1.0e-03 seconds 284
+epoch 5 train_mse_C2 0.0356 val_mse_600s 0.0353 lr 1.0e-03 seconds 284
+epoch 6 train_mse_C2 0.0262 val_mse_600s 0.0541 lr 1.0e-03 seconds 283
+epoch 7 train_mse_C2 0.0221 val_mse_600s 0.0586 lr 1.0e-03 seconds 285
+epoch 8 train_mse_C2 0.0186 val_mse_600s 0.0242 lr 1.0e-03 seconds 286
+epoch 9 train_mse_C2 0.0164 val_mse_600s 0.0475 lr 1.0e-03 seconds 305
+epoch 10 train_mse_C2 0.0133 val_mse_600s 0.0226 lr 1.0e-03 seconds 319
+epoch 11 train_mse_C2 0.0126 val_mse_600s 0.0309 lr 1.0e-03 seconds 327
+epoch 12 train_mse_C2 0.0117 val_mse_600s 0.0373 lr 1.0e-03 seconds 323
+epoch 13 train_mse_C2 0.0103 val_mse_600s 0.0198 lr 1.0e-03 seconds 315
+epoch 14 train_mse_C2 0.0082 val_mse_600s 0.0237 lr 1.0e-03 seconds 304
+epoch 15 train_mse_C2 0.0080 val_mse_600s 0.0260 lr 1.0e-03 seconds 302
+epoch 16 train_mse_C2 0.0079 val_mse_600s 0.0274 lr 1.0e-03 seconds 305
+epoch 17 train_mse_C2 0.0074 val_mse_600s 0.0234 lr 5.0e-04 seconds 304
+epoch 18 train_mse_C2 0.0058 val_mse_600s 0.0252 lr 5.0e-04 seconds 305
+epoch 19 train_mse_C2 0.0050 val_mse_600s 0.0260 lr 5.0e-04 seconds 312
+epoch 20 train_mse_C2 0.0045 val_mse_600s 0.0228 lr 5.0e-04 seconds 305
+epoch 21 train_mse_C2 0.0043 val_mse_600s 0.0241 lr 2.5e-04 seconds 308
+epoch 22 train_mse_C2 0.0042 val_mse_600s 0.0247 lr 2.5e-04 seconds 314
+epoch 23 train_mse_C2 0.0037 val_mse_600s 0.0246 lr 2.5e-04 seconds 305
+epoch 24 train_mse_C2 0.0037 val_mse_600s 0.0243 lr 2.5e-04 seconds 307
+epoch 25 train_mse_C2 0.0035 val_mse_600s 0.0299 lr 1.3e-04 seconds 305
+epoch 26 train_mse_C2 0.0035 val_mse_600s 0.0217 lr 1.3e-04 seconds 306
+epoch 27 train_mse_C2 0.0032 val_mse_600s 0.0236 lr 1.3e-04 seconds 311
+epoch 28 train_mse_C2 0.0033 val_mse_600s 0.0266 lr 1.3e-04 seconds 312
+epoch 29 train_mse_C2 0.0035 val_mse_600s 0.0236 lr 6.3e-05 seconds 308
+epoch 30 train_mse_C2 0.0032 val_mse_600s 0.0272 lr 6.3e-05 seconds 312
+epoch 31 train_mse_C2 0.0031 val_mse_600s 0.0254 lr 6.3e-05 seconds 315
+epoch 32 train_mse_C2 0.0030 val_mse_600s 0.0266 lr 6.3e-05 seconds 311
+epoch 33 train_mse_C2 0.0031 val_mse_600s 0.0258 lr 3.1e-05 seconds 311
+epoch 34 train_mse_C2 0.0030 val_mse_600s 0.0250 lr 3.1e-05 seconds 313
+epoch 35 train_mse_C2 0.0032 val_mse_600s 0.0249 lr 3.1e-05 seconds 314
+{
+ "model": "full",
+ "test_configs": 10,
+ "mse_C2": 0.10267117046751081,
+ "rmse_C": 0.32042342371853966,
+ "dice_50C": 0.9385768592357635,
+ "inference_ms": 113.45120668411255,
+ "mse_150s": 0.015735554764978586,
+ "mse_300s": 0.033814713126048446
+}

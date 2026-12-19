@@ -1,11 +1,12 @@
-# Rebuilding two liver-ablation papers: a physics model and a neural network
+# Rebuilding three liver-ablation papers: a physics model and two neural networks
 
-Two small reproduction studies from the same research group's work on radiofrequency ablation (RFA) of liver tumours. RFA destroys a tumour by heating it with a needle-shaped probe; computer models help plan where to put the probe, but they are slow. The two papers attack that from two sides:
+Three small reproduction studies from the same research group's work on radiofrequency ablation (RFA) of liver tumours. RFA destroys a tumour by heating it with a needle-shaped probe; computer models help plan where to put the probe, but they are slow. The three papers attack that from two sides: a detailed physics model, and neural networks that give the answer in a fraction of the time:
 
 1. **Ooi et al. (2019)**, *Computers in Biology and Medicine* 106, 12-23: a detailed physics model, and how much the artificial boundary of the model changes the predicted burn.
 2. **Bhutta, Liao and Ooi (2024)**, IEEE IECBES, 255-260: a Fourier neural operator that predicts the temperature movie in seconds instead of minutes.
+3. **Fezovich, Liao and Ooi (2026)**, IEEE ISBI: a 3D time-aware neural operator that jumps straight to any chosen time in one step.
 
-Neither study reproduces the papers exactly. Both are honest partial reproductions: what worked, what did not, and what I had to assume are written down below. The full write-ups are in [`docs/`](docs).
+None of the studies reproduces its paper exactly. All are honest partial reproductions: what worked, what did not, and what I had to assume are written down below. The full write-ups are in [`docs/`](docs).
 
 ## Tools used
 
@@ -13,8 +14,9 @@ Neither study reproduces the papers exactly. Both are honest partial reproductio
 |---|---|
 | Finite element modelling | COMSOL Multiphysics 6.4 (AC/DC and Heat Transfer modules), driven by Java scripts in batch mode |
 | Full 12-minute simulation | A finite-volume solver written in Python (NumPy, SciPy sparse solvers) |
-| Neural network | PyTorch (CPU only), Fourier neural operator written from scratch |
-| Plots | Matplotlib |
+| Neural networks | PyTorch (CPU only), Fourier neural operators written from scratch |
+| 3D data for paper 3 | A finite-difference solver written in Python (NumPy, SciPy) |
+| Plots | Matplotlib, scikit-image (3D temperature shells) |
 | Machine | Windows laptop, Intel i7, 16 GB RAM, no GPU |
 
 ---
@@ -137,12 +139,58 @@ The resolution comparison (32, 64, 86, 101), the full two-region parameter sweep
 
 ---
 
+## Paper 3: Fezovich, Liao and Ooi (2026), the time-aware 3D neural operator
+
+### The idea
+The 2024 network takes one 5-second step at a time and chains the steps, so errors pile up. This paper tells the network which time you want and asks for the answer in one pass, in 3D. A Fourier-encoded time input rescales the network's features, a "factorised spatial modulator" gives each tissue property (electrical conductivity, thermal conductivity, blood flow) its own scale-and-shift maps, and three Fourier layers predict the temperature change.
+
+### What I did
+1. Wrote a 3D finite-difference solver (electric potential, Joule heating, bioheat with blood cooling, conductivity that depends on temperature, boiling as stored latent heat) on a 41 x 41 x 41 grid, since the paper's finite-element data are not available.
+2. Chose 50 tissue-property sets with a Sobol sequence and simulated each for 600 s (121 volumes each, 6,050 in total): a 0.12 m liver block, 3 cm tumour, cooled probe.
+3. Built the network from the paper's description, at about a twentieth of its size so it trains on a laptop CPU (16 channels and 8 Fourier modes instead of 32 and 16).
+4. Trained on 30 cases, validated on 10 and tested on 10, then trained an identical copy without the modulator to repeat the paper's ablation.
+
+### Results at 600 s, 10 held-out cases
+
+| Measure | With modulator | Without | Paper (with / without) |
+|---|---|---|---|
+| RMSE (C) | 0.223 +/- 0.230 | 0.245 +/- 0.231 | 0.220 +/- 0.040 / 0.854 +/- 0.038 |
+| MSE (C^2) | 0.103 +/- 0.209 | 0.113 +/- 0.239 | 0.074 +/- 0.033 / 0.884 +/- 0.098 |
+| Dice at 50 C | 0.939 +/- 0.076 | 0.936 +/- 0.072 | 0.968 +/- 0.004 / 0.819 +/- 0.017 |
+
+The spread here is across 10 cases, the paper's across 5 folds, so the two are not the same kind of number. Prediction takes 113 ms (81 ms without the modulator) on a laptop CPU with a small network; that should not be compared with the paper's 9.2 ms.
+
+![3D temperature at 150, 300 and 600 s](images/p3_3d_prediction_vs_truth.png)
+
+![Error over time](images/p3_error_over_time.png)
+
+![Slice through the probe](images/p3_slice_through_probe.png)
+
+The average error matches the paper, but one test case drives the spread: its tissue reaches 103 C, passes through boiling, and has an error of 0.85 C (Dice 0.76). Every other case is below 0.34 C. The per-case table is in [`paper3_fezovich2026/per_case_600s.txt`](paper3_fezovich2026/per_case_600s.txt).
+
+### Does the modulator matter?
+In the paper, removing it makes the error about four times larger. Here the modulator helps on 8 of 10 cases and lowers the average slightly (0.223 against 0.245 C), most clearly at earlier times (squared error 0.016 against 0.025 at 150 s). The effect is small and well inside the case-to-case spread, so the paper's main ablation result is **not reproduced**. Likely reasons, untested: my property ranges are narrower and smoother, and my network is much smaller.
+
+![With and without the modulator](images/p3_modulator_comparison.png)
+
+### Assumptions I had to make
+Applied voltage 30 V (the paper does not state it; at 20 V the heated zone was too small), the property ranges, tumour and probe tip centred in the block, conductivity and thermal-conductivity temperature laws, a 3 mm solver grid, the number of Fourier time features and size of the time network, and the meaning of one "epoch" (100 random batches here).
+
+### Not done
+Five-fold cross-validation, the full-size network and 50 long epochs (days on this laptop), the PhysRFANet baseline, and the vessel extension.
+
+### Files
+No COMSOL file for this paper: the data come from [`data3d.py`](paper3_fezovich2026/data3d.py), my own solver, and the network is in [`tafno.py`](paper3_fezovich2026/tafno.py).
+
+---
+
 ## Repository layout
 ```
 docs/                    full write-ups (PDF)
 images/                  all figures used above
 paper1_ooi2019/          rfa2d.py (verification case), rfa2d_modelC.py, figures.py, COMSOL file and script
 paper2_bhutta2024/       data.py, data2.py, fno_v*.py, COMSOL file and script
+paper3_fezovich2026/     data3d.py (3D simulator), tafno.py (network), figure scripts, results
 ```
 
 ## Running it
@@ -155,8 +203,17 @@ cd ../paper2_bhutta2024
 python data.py && python fno_v3_needle_input.py train && python fno_v3_needle_input.py eval
 python data2.py && python fno_v4_two_region.py train && python fno_v4_two_region.py eval
 ```
+Paper 3:
+```
+cd ../paper3_fezovich2026
+V_APP=30 python data3d.py gen 0 50                       # 50 simulations, about 2 minutes each (4 in parallel is fine)
+WIDTH=16 MODES=8 BATCH=8 BPE=100 python tafno.py train 35
+WIDTH=16 MODES=8 BATCH=8 BPE=100 python tafno.py train nofsm 35
+python figures_paperstyle.py
+```
 Model weights and generated data files are not included (large); the scripts recreate them.
 
 ## References
 - Ooi EH, Ng EYK, Soon YS, et al. Thermal ablation of liver tumours: effect of boundary conditions on RFA outcomes. Comput Biol Med. 2019;106:12-23.
 - Bhutta MA, Liao IY, Ooi EH. A preliminary study on Fourier neural operator-based surrogate models for radiofrequency ablation for small liver cancer treatment planning. IEEE IECBES 2024, 255-260. doi 10.1109/IECBES61011.2024.10991019
+- Fezovich AJ, Liao IY, Ooi EH. Time-aware neural operator for liver radiofrequency ablation planning. IEEE ISBI 2026. doi 10.1109/ISBI61048.2026.11515419
